@@ -2,9 +2,24 @@
 
 import json
 import re
+import sys
 from collections import Counter
+from pathlib import Path
 
-from retrieve import TOPIC_NOTEBOOK, draft_from_steps, lexical_search, load_topic_map, prepare_draft, terms
+if __package__:
+    from .retrieve import (
+        TOPIC_NOTEBOOK, draft_from_steps, lexical_search, load_topic_map, prepare_draft, terms,
+    )
+else:
+    from retrieve import (
+        TOPIC_NOTEBOOK, draft_from_steps, lexical_search, load_topic_map, prepare_draft, terms,
+    )
+
+    project = str(Path(__file__).resolve().parents[1])
+    if project not in sys.path:
+        sys.path.insert(0, project)
+
+from ner import NAMES, extract_entities
 
 
 ROUTING_RULES = [
@@ -114,12 +129,20 @@ def analyze_turn(messages, team, query=None, hybrid=None, *, faiss_kb=None):
             history = current
     device = DEVICES.search(history)
     os_version = OS.search(history)
-    entities = {
-        label: match[0] for label, match in (("Устройство", device), ("ОС", os_version)) if match
-    }
+    spans = extract_entities(current)
+    mentions = {}
+    for span in spans:
+        values = mentions.setdefault(NAMES[span["label"]], [])
+        if span["text"] not in values:
+            values.append(span["text"])
+    entities = {label: ", ".join(values) for label, values in mentions.items()}
+    for label, match in (("Устройство", device), ("ОС", os_version)):
+        if match and label not in entities:
+            entities[label] = match[0]
     if route["intent"] == "needs_context":
         return {
-            "route": route, "entities": entities, "pipeline": {"articles": []},
+            "route": route, "entities": entities, "entity_spans": spans,
+            "pipeline": {"articles": []},
             "answer": "Could you tell me what you need help with?",
         }
     hints = {"intent": route["intent"], "device": device[0] if device else ""}
@@ -190,4 +213,7 @@ def analyze_turn(messages, team, query=None, hybrid=None, *, faiss_kb=None):
                 "turn_off_airplane_mode": "Is Airplane Mode currently on, and can you switch it off?",
             }
             answer = prompts.get(pipeline["selected_step"]["step_id"], "Уточните применимость шага перед ответом.")
-    return {"route": route, "entities": entities, "pipeline": pipeline, "answer": answer}
+    return {
+        "route": route, "entities": entities, "entity_spans": spans,
+        "pipeline": pipeline, "answer": answer,
+    }
