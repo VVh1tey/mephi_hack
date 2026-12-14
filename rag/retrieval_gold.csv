@@ -1,0 +1,29 @@
+conversation_id,turns,relevance,article_ids,reason
+cde10db0d6344ac781557be4e4703c93,2,covered,KB-HOTSPOT-S21,Galaxy S21 and laptop cannot connect to hotspot
+fb6de2dc5b214ed6908a5137e35f0d4e,3,covered,KB-HOTSPOT-S21,Third turn confirms Galaxy S21 after an ambiguous plan mention
+74483a97257740d2b046d4066fb63b83,3,covered,KB-HOTSPOT-S21,Third turn identifies Galaxy S21
+0a08bae21e3a4fb0939183dd3123cfe9,2,clarify,,Hotspot symptom but phone family is unknown
+1c8cb815874a4b28b7e59684a191ff51,2,no_article,,Hotspot data usage rather than connection failure
+3125a6ad92b247379d1a071067e9066d,1,no_article,,Request about changing hotspot plan
+d1380fc1bc93418c9161d9697b244df8,2,covered,KB-ROAMING-DATA,No mobile data while abroad
+41873850520a4547b3e92a98447c2ff5,2,covered,KB-ROAMING-DATA,Mobile data stopped working abroad
+bc10b8a9d7ac4b65a842f4e5c5a8cb0b,2,covered,KB-ROAMING-DATA,No mobile data in Japan
+aec16268bd89426d84448a33371c1253,2,covered,KB-ROAMING-DATA,No mobile data in France after restart
+4252b9c084714621bc1b5bed069207c8,2,covered,KB-ROAMING-DATA,Foreign data use still fails
+ebd5ce1753a144c287dcbffcb4f630ce,2,covered,KB-ROAMING-NO-SERVICE,Mobile data and outgoing calls both fail abroad
+f2e202efd02349e1b62bf958b6dc3451,1,no_article,,Asks whether plan includes roaming
+e43c484e30df422e94dd05a247254ea2,2,no_article,,Failure is connecting to Wi-Fi while abroad
+1bf80168373c4f159d4a58350d59da54,3,covered,KB-ACCOUNT-RESET,Official account mobile app rejects credentials
+9bfa1606e3de4be29db8752c87781af0,2,clarify,,Account provider unclear and reset email does not arrive
+aa6214c410d640df9145f866e7789cd3,2,no_article,,Suspected account compromise and unsolicited reset link
+3264841cb03c4e948c2746e12895a906,2,no_article,,VPN login failure rather than carrier app login
+87e218ac1e3e4944b4945c8f660f27bf,2,covered,KB-CALL-DROPS,Dropped mobile calls
+41d1b8be0f7d4795b1a376c7fc98a110,2,covered,KB-CALL-DROPS,Dropped calls and poor data
+0f9739a859834c1cb6d0f70188592f31,2,covered,KB-CALL-DROPS,Repeated dropped calls with poor coverage
+82f07f9253f24b6686bd1e45e5a501a9,2,covered,KB-CALL-DROPS,Dropped calls at recurring locations
+25810ed72e0a4de3b54582fad69c43a4,2,covered,KB-CANCEL-VERIFY,Explicit cancellation with dropped calls as the reason
+803e7f35888b4424aacac5fc8e94b14c,2,covered,KB-CANCEL-VERIFY,Explicit cancellation despite multiple network symptoms
+b18e8b11a998441aac8ef9de813ac902,1,covered,KB-CANCEL-VERIFY,Explicit cancellation of mobile service
+6c7dfd03cf6547da84e28a01dfab7480,2,covered,KB-CANCEL-VERIFY,Cancellation after previous coverage troubleshooting
+f543c3cf48174ef0a3d8e66baf2c8c54,1,no_article,,
+e17f865b0a8846259e1f0cb246a67c9b,1,no_article,,Cancelling IoT service rather than mobile service
