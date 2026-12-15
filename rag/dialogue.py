@@ -2,9 +2,25 @@
 
 import json
 import re
+import sys
 from collections import Counter
+from pathlib import Path
 
-from retrieve import TOPIC_NOTEBOOK, draft_from_steps, lexical_search, load_topic_map, prepare_draft, terms
+if __package__:
+    from .retrieve import (
+        TOPIC_NOTEBOOK, draft_from_steps, lexical_search, load_topic_map, prepare_draft, terms,
+    )
+else:
+    from retrieve import (
+        TOPIC_NOTEBOOK, draft_from_steps, lexical_search, load_topic_map, prepare_draft, terms,
+    )
+
+    project = str(Path(__file__).resolve().parents[1])
+    if project not in sys.path:
+        sys.path.insert(0, project)
+
+from ner import NAMES, extract_entities
+from classifier.support import routes, word_predictions
 
 
 ROUTING_RULES = [
@@ -47,6 +63,7 @@ def matches_context(article_id, topic_id, history):
     reset_failed = bool(RESET_ATTEMPTED.search(history) and STILL_FAILS.search(history))
     before_call = bool(re.search(r"\b(?:calls?|voice|can't call|no service|no signal)\b", history, re.I))
     distinctions = {
+        "KB-CANCEL-VERIFY": bool(re.search(r"\b(?:mobile|cellular|phone|wireless)\s+(?:service|line|plan|contract)\b", history, re.I)),
         "KB-CALL-DROPS": not outage,
         "KB-CALLS-AFTER-OUTAGE": outage,
         "KB-ACCOUNT-RESET": not reset_failed,
@@ -58,7 +75,8 @@ def matches_context(article_id, topic_id, history):
 
 
 class TeamIntents:
-    def __init__(self):
+    def __init__(self, classifier=None):
+        self.classifier = classifier
         self.mapping = load_topic_map()
         notebook = json.loads(TOPIC_NOTEBOOK.read_text(encoding="utf-8-sig"))
         self.subthemes = {}
@@ -71,7 +89,7 @@ class TeamIntents:
                 topic = int(number)
                 self.examples[topic] = set(terms(content))
                 explicit = re.search(r"\bsub:\s*([a-z0-9_]+(?:,\s*[a-z0-9_]+)*)", content)
-                if explicit:
+                if explicit and "," not in explicit[1]:
                     self.subthemes[topic] = explicit[1]
         self.frequency = Counter(word for words in self.examples.values() for word in words)
 
@@ -112,15 +130,35 @@ def analyze_turn(messages, team, query=None, hybrid=None, *, faiss_kb=None):
         prior_route = team.predict(previous, "")
         if prior_route["topic_id"] is not None and prior_route["intent"] != route["intent"]:
             history = current
+    attributes = word_predictions([{"text": current, "history": messages[:-1]}])[0]
+    if team.classifier is not None:
+        intent = team.classifier.predict(" ".join(messages[-2:]))
+        if intent != route["intent"]:
+            route = {"intent": intent, "sub_intent": None, "topic_id": None}
+    route["queue"] = routes[route["intent"]]
+    route["sentiment"] = attributes["sentiment"]
+    route["urgency"] = attributes["urgency"]
+    if not route["sub_intent"] and attributes["leaf"].startswith(route["intent"] + "/"):
+        route["sub_intent"] = attributes["leaf"].split("/", 1)[1]
     device = DEVICES.search(history)
     os_version = OS.search(history)
-    entities = {
-        label: match[0] for label, match in (("Устройство", device), ("ОС", os_version)) if match
-    }
-    if route["intent"] == "needs_context":
+    spans = extract_entities(current)
+    mentions = {}
+    for span in spans:
+        values = mentions.setdefault(NAMES[span["label"]], [])
+        if span["text"] not in values:
+            values.append(span["text"])
+    entities = {label: ", ".join(values) for label, values in mentions.items()}
+    for label, match in (("Устройство", device), ("ОС", os_version)):
+        if match and label not in entities:
+            entities[label] = match[0]
+    if route["topic_id"] is None:
+        clarify = route["intent"] != "other"
         return {
-            "route": route, "entities": entities, "pipeline": {"articles": []},
-            "answer": "Could you tell me what you need help with?",
+            "route": route, "entities": entities, "entity_spans": spans,
+            "pipeline": {"articles": [], "status": "needs_context" if clarify else "no_article"},
+            "answer": "Could you tell me what you need help with?" if clarify
+                      else "Передайте обращение оператору для проверки.",
         }
     hints = {"intent": route["intent"], "device": device[0] if device else ""}
     if faiss_kb is not None:
@@ -137,7 +175,9 @@ def analyze_turn(messages, team, query=None, hybrid=None, *, faiss_kb=None):
         row for row in matching
         if matches_context(row["article_id"], route["topic_id"], history)
     ), None)
-    if article:
+    if not article:
+        pipeline["status"] = "no_article"
+    else:
         article_id = article["article_id"]
         failed = []
         confirmed = []
@@ -190,4 +230,7 @@ def analyze_turn(messages, team, query=None, hybrid=None, *, faiss_kb=None):
                 "turn_off_airplane_mode": "Is Airplane Mode currently on, and can you switch it off?",
             }
             answer = prompts.get(pipeline["selected_step"]["step_id"], "Уточните применимость шага перед ответом.")
-    return {"route": route, "entities": entities, "pipeline": pipeline, "answer": answer}
+    return {
+        "route": route, "entities": entities, "entity_spans": spans,
+        "pipeline": pipeline, "answer": answer,
+    }

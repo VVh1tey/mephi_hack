@@ -1,0 +1,234 @@
+{
+  "routes": {
+    "network_issue": "Network",
+    "billing_payment": "Billing",
+    "plan_options": "Plans",
+    "cancel_service": "Retention",
+    "roaming": "International",
+    "account_access": "Account",
+    "sim_line": "Activation",
+    "device_support": "Devices",
+    "app_support": "Digital support",
+    "repair_insurance": "Device care",
+    "security_privacy": "Security",
+    "offers_rewards": "Offers",
+    "iot_smart_home": "Connected home",
+    "device_order": "Device orders",
+    "vpn_issue": "VPN support",
+    "needs_context": "Clarification",
+    "other": "Agent review"
+  },
+  "anchors": {
+    "network_issue": {
+      "mobile_data_failure": "mobile (?:data|internet|broadband)|data connectiv|slow internet|data (?:connection|speed)|hotspot",
+      "no_signal": "dropped calls?|calls? (?:keep )?dropping|poor (?:coverage|reception|signal)|no signal|network outage|dead zone|weak signal"
+    },
+    "billing_payment": {
+      "disputed_charge": "billing (?:dispute|issue|error)|disput\\w* .{0,32}charg|overcharg|charged (?:twice|incorrectly)|unexpected charg|double.charg|charge on my (?:bill|statement)|refund for",
+      "pay_bill": "pay my (?:bill|balance)|make a payment|bill pay|autopay|auto.pay|automated (?:bill|pay)|payment (?:method|issue|problem)|set up .{0,15}payment"
+    },
+    "plan_options": {
+      "change_plan": "(?:switch|chang|upgrad|downgrad)\\w*.{0,20}\\bplan\\b|new (?:mobile |data )?plan|different plan",
+      "check_allowance": "rollover (?:data|minutes)|data rollover|data allowance|data limit|unlimited (?:data|plan)|how much data .{0,30}(?:plan|left)"
+    },
+    "cancel_service": {
+      "close_contract": "cancel\\w*.{0,23}(?:my (?:mobile |phone |wireless )?(?:service|plan|account|line)|mobile service)|terminat\\w*.{0,14}(?:contract|service)|close my (?:contract|account)",
+      "switch_provider": "switch\\w*.{0,36}(?:another|different|new) (?:carrier|operator|provider)|move to another (?:carrier|provider)"
+    },
+    "roaming": {
+      "roaming_connection": "roaming .{0,36}(?:not working|isn.t working|issue|problem|connect)|can.t .{0,30}(?:connect|use).{0,30}(?:abroad|overseas)|no (?:service|signal) .{0,45}(?:abroad|overseas)",
+      "travel_rates": "roaming|international (?:rates?|travel|calling|call|plan)|travel\\w* (?:abroad|overseas)"
+    },
+    "account_access": {
+      "password_reset": "reset .{0,18}password|forgot .{0,16}password|password reset|recover .{0,12}password",
+      "login_failure": "(?:unable|can.t|cannot|trouble|issues?|problem|difficulty).{0,45}(?:log ?in|log on|sign ?in|access(?:ing)? my account)|locked out of .{0,20}(?:account|app)"
+    },
+    "sim_line": {
+      "port_number": "\\bport(?:ing|ed|s)?\\b.{0,35}(?:number|line)|transfer\\w*.{0,22}(?:my|phone|mobile) number|keep my (?:phone |mobile )?number",
+      "replace_sim": "(?:replac\\w*|activat\\w*|new|install\\w*|set up).{0,24}(?:e-?sim|sim card)|(?:e-?sim|sim card) activation"
+    },
+    "device_support": {
+      "device_pairing": "(?:connect\\w*|pair\\w*).{0,40}(?:earbuds?|headphones?|controller|speaker)|(?:earbuds?|headphones?|controller|bluetooth).{0,42}(?:pair|connect)",
+      "system_update": "software update|firmware|operating system update|battery (?:drain|life)|camera .{0,12}(?:issue|problem|not working)|phone (?:overheat|settings)"
+    },
+    "app_support": {
+      "feature_setup": "call forwarding|visual voicemail|voicemail settings|set up .{0,20}(?:e.?mail|backup)|email (?:sync|settings)|cloud backup",
+      "app_error": "(?:mobile |messaging |phone )?\\bapp\\b.{0,30}(?:crash|error|freez|not working|isn.t working)|(?:issue|problem|trouble)\\w*.{0,27}with (?:my|the) .{0,22}\\bapp\\b"
+    },
+    "repair_insurance": {
+      "insurance_claim": "insurance (?:claim|coverage|policy|plan)|file a claim|device insurance|phone insurance",
+      "repair_request": "cracked screen|broken screen|screen repair|warranty|repair\\w* my (?:phone|device)|(?:phone|device) repair"
+    },
+    "security_privacy": {
+      "suspected_fraud": "fraud\\w*|unauthori[sz]ed|suspicious (?:activity|charge|message)|hacked|phishing|identity theft|scam",
+      "lost_device": "lost (?:my |or stolen )?(?:phone|device)|stolen (?:phone|device)|phone (?:was |is )?stolen"
+    },
+    "offers_rewards": {
+      "redeem_rewards": "reward (?:points|program)|redeem\\w*.{0,35}(?:points|rewards|gift card)|loyalty (?:program|points)|\\bgift cards?\\b",
+      "check_offer": "promotional (?:offer|discount|code)|promo (?:code|offer)|(?:inquir\\w*|any|current|special).{0,24}promotions|discount code"
+    },
+    "iot_smart_home": {
+      "": "smart home|smart thermostat|home automation|internet of things|iot device"
+    },
+    "device_order": {
+      "": "trade.in|order (?:status|tracking)|pre.order|ordered .{0,18}(?:phone|device)|upgrade my (?:phone|device)"
+    },
+    "vpn_issue": {
+      "": "\\bvpn\\b|virtual private network"
+    },
+    "other": {
+      "": "esports sponsorship|developer api|mobile marketing campaign|in.store event|api integration|mobile advertising|developer portal"
+    }
+  },
+  "articles": {
+    "network_issue/mobile_data_failure": {
+      "title": "Slow or unavailable mobile data",
+      "scope": "Carrier mobile broadband or hotspot has poor speeds, data connectivity fails, pages do not load on cellular.",
+      "reply": "Please tell us whether mobile data fails everywhere or only in one location, and whether other apps are affected."
+    },
+    "network_issue/no_signal": {
+      "title": "No cellular signal or calls dropping",
+      "scope": "Weak reception, dropped calls, no service, coverage dead zone or a possible network outage at a location.",
+      "reply": "Please share the approximate affected area and when the signal or call problem began."
+    },
+    "billing_payment/disputed_charge": {
+      "title": "Review a charge on a bill",
+      "scope": "The customer disputes a duplicate, wrong, unexpected or excess charge on an existing bill or statement.",
+      "reply": "Could you share the date and description of the charge as shown on the bill, without sharing payment details?"
+    },
+    "billing_payment/pay_bill": {
+      "title": "Pay a bill or set up automatic payments",
+      "scope": "The customer wants to pay an outstanding balance, enable autopay, update an automatic payment or diagnose a payment error.",
+      "reply": "Is this about making a one-time payment or setting up automatic payments?"
+    },
+    "plan_options/change_plan": {
+      "title": "Move to another mobile plan",
+      "scope": "Switch, upgrade or downgrade the mobile plan, or compare a new plan while remaining with the carrier.",
+      "reply": "Which features would you like to change in your current plan, such as data allowance or included services?"
+    },
+    "plan_options/check_allowance": {
+      "title": "Check plan allowances and rollover",
+      "scope": "Check remaining data or minutes, rollover, monthly caps, or unlimited data conditions in the current plan.",
+      "reply": "Which allowance would you like to check, and which plan are you asking about?"
+    },
+    "cancel_service/close_contract": {
+      "title": "Discuss closing mobile service",
+      "scope": "The customer explicitly wants to cancel the mobile service, terminate a contract or close the line.",
+      "reply": "Which service or line are you considering closing? You can describe it without providing the full number here."
+    },
+    "cancel_service/switch_provider": {
+      "title": "Discuss switching to another carrier",
+      "scope": "The customer intends to leave for a different provider, without explicitly requesting transfer of an existing phone number.",
+      "reply": "Are you planning to close the line, or would you like to keep the number when changing providers?"
+    },
+    "roaming/roaming_connection": {
+      "title": "Restore mobile service while abroad",
+      "scope": "The customer is abroad and roaming service, data or cellular registration is failing.",
+      "reply": "Could you tell us which country you are in and whether calls, mobile data, or both are affected?"
+    },
+    "roaming/travel_rates": {
+      "title": "Ask about international or roaming rates",
+      "scope": "Prices, eligibility, international calling or roaming conditions for a planned trip.",
+      "reply": "What is your destination and which services will you need there: calls, texts, or mobile data?"
+    },
+    "account_access/password_reset": {
+      "title": "Start account password recovery",
+      "scope": "Someone forgot a password, needs a reset link, or asks to recover their account password.",
+      "reply": "Which service needs the reset? Please keep your password, security codes, and recovery links private."
+    },
+    "account_access/login_failure": {
+      "title": "Diagnose a sign-in failure",
+      "scope": "Unable to log into an account, blocked access or unexplained sign-in failure.",
+      "reply": "At what point does sign-in fail, and what message do you see? Please omit any passwords or security codes."
+    },
+    "sim_line/port_number": {
+      "title": "Transfer an existing phone number",
+      "scope": "Keep, transfer or port an existing phone number when switching service, or ask about a port in progress.",
+      "reply": "Do you want to start transferring your number or check an existing transfer? Please keep your full number private here."
+    },
+    "sim_line/replace_sim": {
+      "title": "Replace or activate a SIM",
+      "scope": "Request a new SIM, replace a damaged card or activate a physical SIM or eSIM.",
+      "reply": "Are you activating a new physical SIM or an eSIM, and does the device show an activation message?"
+    },
+    "device_support/device_pairing": {
+      "title": "Pair or reconnect an accessory",
+      "scope": "A controller, headphones, earbuds, speakers or another Bluetooth accessory will not pair or connect.",
+      "reply": "What phone and accessory models are you using, and does the accessory appear in the phone's Bluetooth list?"
+    },
+    "device_support/system_update": {
+      "title": "Diagnose phone software or device behavior",
+      "scope": "Phone software update or firmware question; battery drain, camera failure, overheating or device settings.",
+      "reply": "Which phone model are you using, and did the behavior start after a particular change or update?"
+    },
+    "app_support/feature_setup": {
+      "title": "Set up a digital phone feature",
+      "scope": "Setting up or troubleshooting voicemail, call forwarding, email synchronization or cloud backup.",
+      "reply": "Which feature are you setting up, and what is the last step you can complete?"
+    },
+    "app_support/app_error": {
+      "title": "Investigate an app error",
+      "scope": "A mobile application freezes, crashes, displays an error or stops working while performing a specific action.",
+      "reply": "Which app and app version are affected, and what action causes the error?"
+    },
+    "repair_insurance/insurance_claim": {
+      "title": "Explore a device insurance claim",
+      "scope": "Open a claim for a damaged or lost device or ask how an existing insurance policy applies.",
+      "reply": "What happened to the device, and are you starting a new insurance claim or following up on one?"
+    },
+    "repair_insurance/repair_request": {
+      "title": "Assess an equipment repair request",
+      "scope": "Repair a damaged phone, cracked screen or hardware fault, including questions about repair or warranty.",
+      "reply": "What is the device model and what damage or hardware symptoms are you seeing?"
+    },
+    "security_privacy/suspected_fraud": {
+      "title": "Escalate suspected fraud",
+      "scope": "Hacked account, unauthorized access or charge, phishing, suspicious activity, identity theft or scam.",
+      "reply": "What suspicious activity did you notice and when? Please keep all passwords, PINs, and security codes private."
+    },
+    "security_privacy/lost_device": {
+      "title": "Escalate a lost or stolen phone",
+      "scope": "Customer reports a phone, device or SIM as lost or stolen and may need to protect the line.",
+      "reply": "Is the device lost or stolen, and when did you last have it? Please keep account security codes private."
+    },
+    "offers_rewards/redeem_rewards": {
+      "title": "Check loyalty or gift card redemption",
+      "scope": "Redeem loyalty rewards or points, activate or use a promotional gift card, join a rewards program.",
+      "reply": "Which rewards program or gift card are you asking about, and what happens during redemption? Please omit full card codes."
+    },
+    "offers_rewards/check_offer": {
+      "title": "Check a promotional offer",
+      "scope": "Ask about a promotion, special discount, promotional eligibility or a discount code.",
+      "reply": "Which offer did you see, and where was it advertised? That will help us identify the relevant terms."
+    },
+    "iot_smart_home": {
+      "title": "Connected home equipment, IoT devices and home automation",
+      "scope": "Connected home equipment, IoT devices and home automation",
+      "reply": "Which smart home device is affected and which step is failing?"
+    },
+    "device_order": {
+      "title": "Order or trade in a device, check delivery or device upgrade",
+      "scope": "Order or trade in a device, check delivery or device upgrade",
+      "reply": "Are you checking an existing order or considering a new device?"
+    },
+    "vpn_issue": {
+      "title": "Connect to a virtual private network, VPN profile or tunnel failure",
+      "scope": "Connect to a virtual private network, VPN profile or tunnel failure",
+      "reply": "Which VPN client are you using and what error appears when connecting?"
+    }
+  },
+  "entity_patterns": {
+    "DEVICE": "\\b(?:iPhone(?: \\d+(?: Pro Max| Pro| Plus| Max)?)?|Samsung Galaxy(?: [A-Z]\\d+(?: Ultra)?)?|Google Pixel(?: \\d+(?: Pro)?)?|wireless earbuds|VR headset|headphones|controller|tablet|phone)\\b",
+    "SERVICE": "\\b(?:mobile (?:data|internet|broadband|service)|international roaming|roaming|e-?SIM|SIM card|hotspot|4G|5G|LTE|Wi-Fi|Bluetooth|Netflix|call forwarding|visual voicemail|voicemail|autopay)\\b",
+    "PERIOD": "\\b(?:(?:for |over )?(?:the )?(?:past |last )?(?:\\d+|two|three|a few|several) (?:hours?|days?|weeks?|months?)|since (?:yesterday|this morning|last week)|this month|yesterday|today)\\b"
+  },
+  "markers": {
+    "POSITIVE": "\\b(?:love|great|excellent|happy with|fantastic|wonderful|thankful)\\b",
+    "NEGATIVE": "frustrat|fed up|not happy|disappoint|annoy|angry|upset|terrible|unacceptable",
+    "URGENT": "urgent|emergency|immediately|right away|right now|stolen|unauthori[sz]ed|identity theft|hacked",
+    "VERIFY": "\\b(?:my (?:account |security )?(?:pin|passcode) is|my account number is|my name is .{0,30}my account|(?:sure|yes),? (?:it.s|that.s) \\d{4,}|my (?:full name|date of birth) is)\\b",
+    "NONSUBSTANTIVE": "^(?:hi|hello|yes|no|okay|sure|thanks|thank you|right|got it|yeah|bye)(?:\\b.{0,60})?[.!? ]*$",
+    "REQUEST": "\\b(?:call(?:ing|ed) (?:about|because|to)|need|want|help|issue|problem|can't|charged|unable)\\b",
+    "NEGATED_ACTION": "\\b(?:don't|do not|never) (?:want to )?(?:cancel|close|switch|port|transfer)\\b"
+  }
+}

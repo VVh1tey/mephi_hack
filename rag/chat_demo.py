@@ -1,24 +1,29 @@
 """Local Streamlit demo for sequential customer turns."""
 
+import os
+
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+
 import streamlit as st
 
 from dialogue import TeamIntents, analyze_turn
-from faiss_kb import INDEX_FILE, FaissKB
+from faiss_kb import INDEX_FILE, load_demo_kb
+from classifier.inference import load_demo_classifier
 
 
-st.set_page_config(page_title="Telecom RAG", layout="centered")
-st.title("Telecom RAG")
-st.caption("Тест агента поддержки · добавляй реплики клиента по одной")
+st.set_page_config(page_title="Telecom Support", layout="centered")
+st.title("Помощник оператора")
+st.caption("Добавляйте сообщения клиента по одному в порядке диалога.")
 
 
 @st.cache_resource(show_spinner=False)
 def team_intents():
-    return TeamIntents()
+    return TeamIntents(load_demo_classifier())
 
 
 @st.cache_resource(show_spinner=False)
 def knowledge_base(snapshot_mtime):
-    return FaissKB()
+    return load_demo_kb()
 
 
 if "turns" not in st.session_state:
@@ -33,7 +38,8 @@ def render_result(result):
     intent, sub_intent, topic_id = route["intent"], route["sub_intent"], route["topic_id"]
     left, right = st.columns(2)
     left.markdown(f"**Интент** · {intent}")
-    right.markdown(f"**Подынтент команды** · {sub_intent or '—'}")
+    right.markdown(f"**Подтип** · {sub_intent or '—'}")
+    st.write(f"Очередь · {route['queue']}  |  Срочность · {route['urgency']}  |  Тональность · {route['sentiment']}")
     if topic_id is not None:
         st.caption(f"Кластер команды T{topic_id} · определён по описаниям и правилам")
     if result["entities"]:
@@ -74,7 +80,10 @@ else:
             st.text(turn)
     with st.chat_message("assistant"):
         try:
-            kb = knowledge_base(INDEX_FILE.stat().st_mtime_ns)
-            render_result(analyze_turn(turns, team_intents(), faiss_kb=kb))
+            team = team_intents()
+            kb = knowledge_base(INDEX_FILE.stat().st_mtime_ns if INDEX_FILE.exists() else None)
+            mode = "DistilBERT" if team.classifier is not None else "Правила по темам BERTopic"
+            st.caption(f"{mode} · E5 и FAISS · {len(kb.articles)} статей")
+            render_result(analyze_turn(turns, team, faiss_kb=kb))
         except (RuntimeError, ValueError, OSError) as error:
             st.error(f"Ошибка пайплайна: {error}")

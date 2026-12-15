@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+/classifier/cache/
+/classifier/data/intent_validation_2_turns.csv
+/classifier/data/telecom*.csv
+/EDA/data/
+.DS_Store
