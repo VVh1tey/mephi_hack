@@ -1,5 +1,6 @@
 """Build and query the local Talkmap FAISS snapshot."""
 
+import ast
 import csv
 import json
 from pathlib import Path
@@ -25,6 +26,19 @@ EVIDENCE_PATTERN = re.compile(
 
 def redact(text):
     return EVIDENCE_PATTERN.sub("[redacted]", text)
+
+
+def article_record(article):
+    source = article["source"]
+    return {
+        "id": article["article_id"], "kind": "article", "title": article["title"],
+        "intent": article["intent"], "sub_intent": article["sub_intent"],
+        "search_text": " ".join([
+            article["title"], *article["symptoms"], *article["aliases"], *article["devices"],
+        ]),
+        "devices": article["devices"], "steps": article["steps"],
+        "source_file": source["file"], "conversation_id": source["conversation_id"],
+    }
 
 
 def load_records(output, model=MODEL_ID):
@@ -62,17 +76,7 @@ def load_records(output, model=MODEL_ID):
         for line in stream:
             if not line.strip():
                 continue
-            article = json.loads(line)
-            source = article["source"]
-            records.append({
-                "id": article["article_id"], "kind": "article", "title": article["title"],
-                "intent": article["intent"], "sub_intent": article["sub_intent"],
-                "search_text": " ".join([
-                    article["title"], *article["symptoms"], *article["aliases"], *article["devices"],
-                ]),
-                "devices": article["devices"], "steps": article["steps"],
-                "source_file": source["file"], "conversation_id": source["conversation_id"],
-            })
+            records.append(article_record(json.loads(line)))
     if len({record["id"] for record in records}) != len(records):
         raise ValueError("Duplicate record IDs in the FAISS snapshot.")
     return records
@@ -108,6 +112,24 @@ def save_snapshot(path, records, index):
         temporary.replace(path)
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def load_demo_kb():
+    faiss.omp_set_num_threads(1)
+    if INDEX_FILE.is_file():
+        return FaissKB()
+
+    notebook = json.loads((RAG_DIR / "build_knowledge_base.ipynb").read_text(encoding="utf-8"))
+    source = next("".join(cell["source"]) for cell in notebook["cells"]
+                  if "".join(cell["source"]).startswith("REVIEWED_ARTICLES ="))
+    articles = ast.literal_eval(ast.parse(source).body[0].value)
+    records = [article_record(article) for article in articles]
+    encoder = load_e5_encoder()
+    index = build_index(records, encoder)
+    snapshot = INDEX_FILE.with_name("demo_articles.zip")
+    snapshot.parent.mkdir(parents=True, exist_ok=True)
+    save_snapshot(snapshot, records, index)
+    return FaissKB(snapshot, encoder=encoder)
 
 
 class FaissKB:

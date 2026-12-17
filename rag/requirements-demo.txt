@@ -1,3 +1,14 @@
 streamlit==1.68.0
 fastembed==0.9.1
 faiss-cpu==1.16.1
+scikit-learn==1.9.1
+joblib==1.6.0
+torch==2.14.1
+transformers==5.20.2
+pandas==3.1.0
+numpy==2.5.5
+matplotlib==3.11.2
+seaborn==0.13.2
+jupyterlab==4.7.0
+nbconvert==7.18.0
+ipykernel==7.4.0
